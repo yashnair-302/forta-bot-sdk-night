@@ -10,14 +10,16 @@ RUN python3 -m pip install --user -r requirements.txt
 FROM node:12-alpine
 # this python version should match the build stage python version
 RUN apk add python3
-COPY --from=builder /root/.local /root/.local
-ENV PATH=/root/.local:$PATH
+RUN mkdir -p /app && chown node:node /app
+USER node
+COPY --from=builder --chown=node:node /root/.local /home/node/.local
+ENV PATH=/home/node/.local:$PATH
 ENV NODE_ENV=production
 # Uncomment the following line to enable agent logging
 # LABEL "network.forta.settings.agent-logs.enable"="true"
 WORKDIR /app
-COPY ./src ./src
-COPY package*.json ./
-COPY LICENSE.md ./
+COPY --chown=node:node ./src ./src
+COPY --chown=node:node package*.json ./
+COPY --chown=node:node LICENSE.md ./
 RUN npm ci --production
 CMD [ "npm", "run", "start:prod" ]
