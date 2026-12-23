@@ -50,7 +50,7 @@
     "murmurhash3js": "^3.0.1",
     "n-readlines": "^1.0.3",
     "prompts": "^2.4.2",
-    "python-shell": "^3.0.0",
+    "python-shell": "^3.0.1",
     "sha3": "^2.1.4",
     "shelljs": "^0.8.4",
     "uuid": "^8.3.2",
