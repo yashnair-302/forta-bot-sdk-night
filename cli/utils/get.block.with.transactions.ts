@@ -33,7 +33,7 @@ export default function provideGetBlockWithTransactions(
     let methodName = "eth_getBlockByNumber"
     if (typeof blockHashOrNumber === "string") {
       if (!blockHashOrNumber.startsWith("0x")) {
-        blockHashOrNumber = parseInt(blockHashOrNumber)
+        blockHashOrNumber = Number.parseInt(blockHashOrNumber)
       } else {
         methodName = "eth_getBlockByHash"
       }
@@ -45,7 +45,7 @@ export default function provideGetBlockWithTransactions(
       [ethers.utils.hexValue(blockHashOrNumber), true]
     )
     cache.setKey(block.hash.toLowerCase(), block)
-    cache.setKey(parseInt(block.number).toString(), block)
+    cache.setKey(Number.parseInt(block.number).toString(), block)
     return block
   }
 }
