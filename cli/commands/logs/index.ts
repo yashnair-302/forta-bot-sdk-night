@@ -47,7 +47,6 @@ export default function provideLogs(
 
 const processLogs = (logs: FortaAgentLogResponse[], scannerId?: string) => {
   if(logs?.length > 0) {
-    logs.filter(log => !scannerId || log.scanner === scannerId) // Filter logs by scannerId if provided
     logs.forEach(log => printLogToConsole(log))
   }
 }
