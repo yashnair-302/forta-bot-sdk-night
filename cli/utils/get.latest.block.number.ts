@@ -16,6 +16,6 @@ export default function provideGetLatestBlockNumber(
       "eth_blockNumber",
       [],
     ]);
-    return parseInt(blockNumberHex);
+    return Number.parseInt(blockNumberHex);
   };
 }
