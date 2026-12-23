@@ -6,5 +6,5 @@ WORKDIR /app
 COPY ./src ./src
 COPY package*.json ./
 COPY LICENSE.md ./
-RUN npm ci --production
+RUN npm ci --production --ignore-scripts
 CMD [ "npm", "run", "start:prod" ]
