@@ -7,4 +7,5 @@ COPY ./src ./src
 COPY package*.json ./
 COPY LICENSE.md ./
 RUN npm ci --production
+USER node
 CMD [ "npm", "run", "start:prod" ]
