@@ -196,20 +196,20 @@ module.exports = class AgentController {
       miner: formatAddress(block.miner),
       mixHash: block.mixHash,
       nonce: block.nonce,
-      number: parseInt(block.number),
+      number: Number.parseInt(block.number),
       parentHash: block.parentHash,
       receiptsRoot: block.receiptsRoot,
       sha3Uncles: block.sha3Uncles,
       size: block.size,
       stateRoot: block.stateRoot,
-      timestamp: parseInt(block.timestamp),
+      timestamp: Number.parseInt(block.timestamp),
       totalDifficulty: block.totalDifficulty,
       transactions: block.transactions,
       transactionsRoot: block.transactionsRoot,
       uncles: block.uncles,
     };
 
-    return new BlockEvent(type, parseInt(network.chainId), blok);
+    return new BlockEvent(type, Number.parseInt(network.chainId), blok);
   }
 
   createAlertEventFromGrpcRequest(request) {
@@ -234,7 +234,7 @@ module.exports = class AgentController {
       hash: tx.hash,
       from: formatAddress(tx.from),
       to: tx.to ? formatAddress(tx.to) : null,
-      nonce: parseInt(tx.nonce),
+      nonce: Number.parseInt(tx.nonce),
       gas: tx.gas,
       gasPrice: tx.gasPrice,
       value: tx.value,
@@ -248,10 +248,10 @@ module.exports = class AgentController {
       address: formatAddress(log.address),
       topics: log.topics,
       data: log.data,
-      logIndex: parseInt(log.logIndex),
-      blockNumber: parseInt(log.blockNumber),
+      logIndex: Number.parseInt(log.logIndex),
+      blockNumber: Number.parseInt(log.blockNumber),
       blockHash: log.blockHash,
-      transactionIndex: parseInt(log.transactionIndex),
+      transactionIndex: Number.parseInt(log.transactionIndex),
       transactionHash: log.transactionHash,
       removed: log.removed,
     }));
@@ -288,13 +288,13 @@ module.exports = class AgentController {
 
     const blok = {
       hash: block.blockHash,
-      number: parseInt(block.blockNumber),
-      timestamp: parseInt(block.blockTimestamp),
+      number: Number.parseInt(block.blockNumber),
+      timestamp: Number.parseInt(block.blockTimestamp),
     };
 
     return new TransactionEvent(
       type,
-      parseInt(network.chainId),
+      Number.parseInt(network.chainId),
       transaction,
       traces,
       addresses,
