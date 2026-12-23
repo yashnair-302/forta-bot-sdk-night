@@ -15,7 +15,7 @@ module.exports = class AgentController {
   constructor(getAgentHandlers) {
     assertExists(getAgentHandlers, "getAgentHandlers");
     this.getAgentHandlers = getAgentHandlers;
-    this.initializeAgentHandlers();
+    void this.initializeAgentHandlers();
     this.isInitialized = false; // makes sure agent initialize handler only called once
     this.initializeResponse = {};
   }
