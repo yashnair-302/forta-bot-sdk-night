@@ -53,7 +53,7 @@ export function provideRunHandlersOnBlock(
 
     if (!handleTransaction) return blockFindings
     
-    const blockNumber = parseInt(block.number)
+    const blockNumber = Number.parseInt(block.number)
     const [logs, traces] = await Promise.all([
       getLogsForBlock(blockNumber),
       getTraceData(blockNumber)
