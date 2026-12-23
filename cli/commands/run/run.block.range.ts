@@ -11,8 +11,8 @@ export function provideRunBlockRange(
 
   return async function runBlockRange(blockRange: string) {
     const [startBlock, endBlock] = blockRange.split('..')
-    const startBlockNumber = parseInt(startBlock)
-    const endBlockNumber = parseInt(endBlock)
+    const startBlockNumber = Number.parseInt(startBlock)
+    const endBlockNumber = Number.parseInt(endBlock)
     if (endBlockNumber <= startBlockNumber) {
       throw new Error('end block must be greater than start block')
     }
