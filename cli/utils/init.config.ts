@@ -3,7 +3,7 @@ import fs from "fs";
 import shelljs from "shelljs";
 import { assertExists, assertIsNonEmptyString, assertShellResult } from ".";
 import { jsonc } from 'jsonc';
-import { v4 as uuidv4 } from 'uuid';
+import { randomUUID } from "crypto";
 import { FortaConfig, keccak256 } from "../../sdk";
 
 // create global forta.config.json if doesnt already exist
@@ -40,7 +40,7 @@ export default function provideInitConfig(
     }
 
     // Save random agentId in initial project forta config
-    const agentId = keccak256(uuidv4())
+    const agentId = keccak256(randomUUID())
     console.log(`Saving agentId: ${agentId} in project ${configFilename}`);
 
     const data: FortaConfig = { agentId };
