@@ -30,7 +30,7 @@ export function provideRunSequence(
         await runHandlersOnAlert(step);
       } else {
         // block step
-        await runHandlersOnBlock(parseInt(step));
+        await runHandlersOnBlock(Number.parseInt(step));
       }
     }
   };
