@@ -59,7 +59,7 @@
   "devDependencies": {
     "@types/async-retry": "^1.4.9",
     "@types/flat-cache": "^2.0.2",
-    "@types/jest": "^29.5.10",
+    "@types/jest": "^29.5.14",
     "@types/lodash": "^4.14.170",
     "@types/murmurhash3js": "^3.0.3",
     "@types/n-readlines": "^1.0.2",
