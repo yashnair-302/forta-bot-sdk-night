@@ -134,4 +134,4 @@ yargs
     (cliArgs: any) => executeCommand("logs", cliArgs)
   )
   .strict()
-  .argv
+  .parse()
