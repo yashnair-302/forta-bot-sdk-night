@@ -60,7 +60,7 @@ describe("disable", () => {
     jest.useFakeTimers().setSystemTime(systemTime)
     mockAgentRegistry.agentExists.mockReturnValueOnce(true)
     mockAgentRegistry.isEnabled.mockReturnValueOnce(true)
-    const mockPrivateKey = "0x4567"
+    const mockPrivateKey = "0x0123456789012345678901234567890123456789012345678901234567890123"
     mockGetCredentials.mockReturnValueOnce({ privateKey: mockPrivateKey })
 
     await disable()

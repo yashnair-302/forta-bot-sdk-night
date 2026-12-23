@@ -41,7 +41,7 @@
     "awilix": "^4.3.4",
     "axios": "^1.6.2",
     "base64-arraybuffer": "^1.0.2",
-    "ethers": "^5.5.1",
+    "ethers": "^5.8.0",
     "flat-cache": "^3.0.4",
     "form-data": "^4.0.7",
     "jsonc": "^2.0.0",
