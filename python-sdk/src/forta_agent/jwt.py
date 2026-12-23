@@ -18,7 +18,7 @@ def fetch_jwt(claims={}, expiresAt=None) -> str:
     host_name = 'forta-jwt-provider'
     port = 8515
     path = '/create'
-    uri = 'http://{host_name}:{port}{path}'.format(
+    uri = 'https://{host_name}:{port}{path}'.format(
         host_name=host_name, port=port, path=path)
 
     if((expiresAt != None) and (isinstance(expiresAt, datetime.datetime) == False)):
