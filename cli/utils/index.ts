@@ -38,7 +38,7 @@ export const assertIsNonEmptyString = (str: string, varName: string) => {
 
 export const assertIsISOString = (str: string, fieldName?: string) => {
   const fieldNameText = fieldName ? `Field name ${fieldName}` : "";
-  if(isNaN(Date.parse(str))) {
+  if(Number.isNaN(Date.parse(str))) {
     throw new Error(`${fieldNameText} has invalid value. ${str} is not a valid ISO timestamp. The ISO format is: YYYY-MM-DDTHH:mmZ`)
   }
 }
@@ -65,7 +65,7 @@ export const assertIsValidChainSettings = (chainSettings?: any) => {
     if(key == "default") {
       continue 
     }
-    if(isNaN(parseInt(key))) {
+    if(Number.isNaN(Number.parseInt(key))) {
       throw new Error("keys in chainSettings must be numerical string or default")
     }
   }
@@ -103,13 +103,13 @@ export const createBlockEvent: CreateBlockEvent = (block: JsonRpcBlock, networkI
     miner: formatAddress(block.miner),
     mixHash: block.mixHash,
     nonce: block.nonce,
-    number: parseInt(block.number),
+    number: Number.parseInt(block.number),
     parentHash: block.parentHash,
     receiptsRoot: block.receiptsRoot,
     sha3Uncles: block.sha3Uncles,
     size: block.size,
     stateRoot: block.stateRoot,
-    timestamp: parseInt(block.timestamp),
+    timestamp: Number.parseInt(block.timestamp),
     totalDifficulty: block.totalDifficulty,
     transactions: block.transactions.map(tx => tx.hash),
     transactionsRoot: block.transactionsRoot,
@@ -131,7 +131,7 @@ export const createTransactionEvent: CreateTransactionEvent = (
     hash: transaction.hash,
     from: formatAddress(transaction.from),
     to: transaction.to ? formatAddress(transaction.to) : null,
-    nonce: parseInt(transaction.nonce),
+    nonce: Number.parseInt(transaction.nonce),
     gas: transaction.gas,
     gasPrice: transaction.gasPrice,
     value: transaction.value,
@@ -149,8 +149,8 @@ export const createTransactionEvent: CreateTransactionEvent = (
 
   const blok = {
     hash: block.hash,
-    number: parseInt(block.number),
-    timestamp: parseInt(block.timestamp)
+    number: Number.parseInt(block.number),
+    timestamp: Number.parseInt(block.timestamp)
   }
 
   const trcs: Trace[] = []
@@ -197,10 +197,10 @@ export const createTransactionEvent: CreateTransactionEvent = (
     address: formatAddress(log.address),
     topics: log.topics,
     data: log.data,
-    logIndex: parseInt(log.logIndex),
-    blockNumber: parseInt(log.blockNumber),
+    logIndex: Number.parseInt(log.logIndex),
+    blockNumber: Number.parseInt(log.blockNumber),
     blockHash: log.blockHash,
-    transactionIndex: parseInt(log.transactionIndex),
+    transactionIndex: Number.parseInt(log.transactionIndex),
     transactionHash: log.transactionHash,
     removed: log.removed,
   }))
