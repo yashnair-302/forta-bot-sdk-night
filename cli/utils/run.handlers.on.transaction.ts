@@ -34,7 +34,7 @@ export function provideRunHandlersOnTransaction(
       getTransactionReceipt(txHash),
       getTraceData(txHash)
     ])
-    const block = await getBlockWithTransactions(parseInt(receipt.blockNumber))
+    const block = await getBlockWithTransactions(Number.parseInt(receipt.blockNumber))
 
     txHash = txHash.toLowerCase()
     const transaction = block.transactions.find(tx => tx.hash.toLowerCase() === txHash)!
