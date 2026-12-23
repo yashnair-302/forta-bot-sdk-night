@@ -119,10 +119,10 @@ function formatChainSettings(chainSettings?: ChainSettings): ChainSettings | und
     }
     // make sure shards and targets are numbers
     if (typeof chainSettings[key].shards === 'string') {
-      formattedChainSettings[`${key}`].shards = parseInt(chainSettings[key].shards as any)
+      formattedChainSettings[`${key}`].shards = Number.parseInt(chainSettings[key].shards as any)
     }
     if (typeof chainSettings[key].target === 'string') {
-      formattedChainSettings[`${key}`].target = parseInt(chainSettings[key].target as any)
+      formattedChainSettings[`${key}`].target = Number.parseInt(chainSettings[key].target as any)
     }
   }
   return formattedChainSettings
