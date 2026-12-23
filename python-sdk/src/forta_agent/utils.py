@@ -72,7 +72,7 @@ def get_forta_config():
 
 def get_json_rpc_url():
     if 'JSON_RPC_HOST' in os.environ:
-        return f'http://{os.environ["JSON_RPC_HOST"]}{":"+os.environ["JSON_RPC_PORT"] if "JSON_RPC_PORT" in os.environ else ""}'
+        return f'https://{os.environ["JSON_RPC_HOST"]}{":"+os.environ["JSON_RPC_PORT"] if "JSON_RPC_PORT" in os.environ else ""}'
 
     config = get_forta_config()
     if "jsonRpcUrl" not in config:
@@ -84,7 +84,7 @@ def get_json_rpc_url():
 
 def get_forta_api_url():
     if 'FORTA_PUBLIC_API_PROXY_HOST' in os.environ:
-        return f'http://{os.environ["FORTA_PUBLIC_API_PROXY_HOST"]}{":"+os.environ["FORTA_PUBLIC_API_PROXY_PORT"] if "FORTA_PUBLIC_API_PROXY_PORT" in os.environ else ""}/graphql'
+        return f'https://{os.environ["FORTA_PUBLIC_API_PROXY_HOST"]}{":"+os.environ["FORTA_PUBLIC_API_PROXY_PORT"] if "FORTA_PUBLIC_API_PROXY_PORT" in os.environ else ""}/graphql'
 
     config = get_forta_config()
     if "fortaApiUrl" not in config:
