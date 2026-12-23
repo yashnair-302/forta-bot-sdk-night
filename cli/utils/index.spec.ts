@@ -25,12 +25,12 @@ describe("formatAddress", () => {
 describe("assertIsISOString", () => {
   it("does not throw error for valid ISO string", () => {
     const isoString = "2022-03-20T12:42:00.000Z"
-    assertIsISOString(isoString)
+    expect(() => assertIsISOString(isoString)).not.toThrow()
   })
 
   it("does not throw error for invalid ISO string", () => {
     const isoString = "2022-03-20T12:42"
-    assertIsISOString(isoString)
+    expect(() => assertIsISOString(isoString)).not.toThrow()
   })
 })
 
