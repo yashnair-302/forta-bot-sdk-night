@@ -16,6 +16,6 @@ export default function provideGetNetworkId(
       "eth_chainId",
       [],
     ]);
-    return parseInt(networkId);
+    return Number.parseInt(networkId);
   };
 }
