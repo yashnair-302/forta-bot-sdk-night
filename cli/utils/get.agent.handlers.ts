@@ -29,7 +29,7 @@ export function provideGetAgentHandlers(
 
   let agentHandlers: AgentHandlers
 
-  return async function getAgentHandlers(options: GetAgentHandlersOptions = { shouldRunInitialize: true }) {
+  return async function getAgentHandlers(options?: GetAgentHandlersOptions) {
     // only get the agent handlers once
     if (agentHandlers) {
       return agentHandlers
@@ -45,7 +45,8 @@ export function provideGetAgentHandlers(
       throw new Error(`issue getting agent handlers: ${e.message}`)
     }
     
-    if (options.shouldRunInitialize && agentHandlers.initialize) {
+    const shouldRunInitialize = options ? options.shouldRunInitialize : true
+    if (shouldRunInitialize && agentHandlers.initialize) {
       try {
         console.log('initializing agent...')
         agentHandlers.initializeResponse = await agentHandlers.initialize()
