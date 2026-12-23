@@ -1,5 +1,7 @@
 #!/usr/bin/env node
-import yargs, { Argv } from 'yargs';
+// yargs >= 18 is ESM-only; load it with a native dynamic import so the CommonJS build keeps working
+type Argv = any;
+const nativeImport = new Function('specifier', 'return import(specifier)') as (specifier: string) => Promise<any>;
 import configureContainer from './di.container';
 
 type CommandName = "init" | "run" | "publish" | "push" | "disable" | "enable" | "keyfile" | "logs" | "info" | "stake"
@@ -17,7 +19,10 @@ async function executeCommand(cliCommandName: CommandName, cliArgs: any) {
   }
 }
 
-yargs
+async function main() {
+  const yargs = (await nativeImport('yargs')).default;
+  const { hideBin } = await nativeImport('yargs/helpers');
+  await yargs(hideBin(process.argv))
   .command('init', 'Initialize a Forta Agent project', 
     (yargs: Argv) => {
       yargs.option('typescript', {
@@ -134,4 +139,10 @@ yargs
     (cliArgs: any) => executeCommand("logs", cliArgs)
   )
   .strict()
-  .argv
+  .parseAsync()
+}
+
+main().catch((e) => {
+  console.error(`ERROR: ${e}`)
+  process.exit(1)
+})
