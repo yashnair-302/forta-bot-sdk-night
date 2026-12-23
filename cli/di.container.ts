@@ -5,7 +5,7 @@ import { asClass, asFunction, asValue, createContainer, InjectionMode } from "aw
 import { ethers } from "ethers"
 import shell from 'shelljs'
 import prompts from 'prompts'
-import { jsonc } from 'jsonc'
+import { jsonc } from '../sdk/jsonc'
 import axios, { AxiosRequestConfig } from 'axios'
 import flatCache from 'flat-cache'
 import provideInit from "./commands/init"

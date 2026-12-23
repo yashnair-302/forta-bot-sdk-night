@@ -2,7 +2,7 @@ import { join } from "path";
 import fs from "fs";
 import shelljs from "shelljs";
 import { assertExists, assertIsNonEmptyString, assertShellResult } from ".";
-import { jsonc } from 'jsonc';
+import { jsonc } from '../../sdk/jsonc';
 import { v4 as uuidv4 } from 'uuid';
 import { FortaConfig, keccak256 } from "../../sdk";
 
