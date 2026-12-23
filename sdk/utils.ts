@@ -1,7 +1,7 @@
 import os from "os";
 import fs from "fs";
 import { join } from "path";
-import { jsonc } from "jsonc";
+import { jsonc } from "./jsonc";
 import _ from "lodash";
 import { Keccak } from "sha3";
 import { Network } from "./network";
