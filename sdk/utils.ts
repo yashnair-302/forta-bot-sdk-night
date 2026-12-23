@@ -22,7 +22,7 @@ let chainId: number | undefined;
 export const getChainId = async (): Promise<number> => {
   // if chain id provided by scanner i.e. in production
   if (process.env.FORTA_CHAIN_ID) {
-    return parseInt(process.env.FORTA_CHAIN_ID);
+    return Number.parseInt(process.env.FORTA_CHAIN_ID);
   }
 
   // query from the ethers provider i.e. for developing locally
@@ -115,9 +115,9 @@ export const getTransactionReceipt: (
     txHash,
   ]);
   const receipt = {
-    blockNumber: parseInt(jsonReceipt.blockNumber),
+    blockNumber: Number.parseInt(jsonReceipt.blockNumber),
     blockHash: jsonReceipt.blockHash,
-    transactionIndex: parseInt(jsonReceipt.transactionIndex),
+    transactionIndex: Number.parseInt(jsonReceipt.transactionIndex),
     transactionHash: jsonReceipt.transactionHash,
     status: jsonReceipt.status === "0x1",
     logsBloom: jsonReceipt.logsBloom,
@@ -130,10 +130,10 @@ export const getTransactionReceipt: (
       address: log.address.toLowerCase(),
       topics: log.topics,
       data: log.data,
-      logIndex: parseInt(log.logIndex),
-      blockNumber: parseInt(log.blockNumber),
+      logIndex: Number.parseInt(log.logIndex),
+      blockNumber: Number.parseInt(log.blockNumber),
       blockHash: log.blockHash,
-      transactionIndex: parseInt(log.transactionIndex),
+      transactionIndex: Number.parseInt(log.transactionIndex),
       transactionHash: log.transactionHash,
       removed: log.removed,
     })),
