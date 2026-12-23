@@ -2,7 +2,7 @@
 FROM python:3.9-alpine as builder
 RUN apk update
 RUN apk add alpine-sdk
-RUN python3 -m pip install --upgrade pip
+RUN python3 -m pip install pip==24.0
 COPY requirements.txt ./
 RUN python3 -m pip install --user -r requirements.txt
 
